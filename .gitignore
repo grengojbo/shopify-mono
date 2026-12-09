@@ -152,4 +152,5 @@ vite.config.ts.timestamp-*
 # Shopify app (app/)
 app/node_modules/
 app/.shopify/
+admin-app/.shopify/
 app/**/dist/
