@@ -1,0 +1,26 @@
+# Bbox-Worker-Integration (Dev Dashboard, org Bbox 235804465) as code: the Admin API app of this
+# Worker (pay.bbox.kiev.ua). Its credentials are SHOPIFY_ADMIN_CLIENT_ID / SHOPIFY_ADMIN_CLIENT_SECRET
+# (client credentials grant, src/lib/shopify-admin-token.ts). Separate from app/ (bbox-mono-pay,
+# the checkout extension), so the deploy-app.yml workflow does not touch it. Deploy by hand:
+#   npx shopify app deploy --path admin-app --allow-updates
+# client_id is public; the client secret never goes here.
+
+client_id = "c7ec09bf95a9cd997cbecc1c17765162"
+name = "Bbox-Worker-Integration"
+application_url = "https://pay.bbox.kiev.ua"
+embedded = false
+
+[access_scopes]
+# read_orders  — read order totals/status (src/lib/shopify-client.ts)
+# write_orders — orderMarkAsPaid, orderCancel
+# read_products — /create-invoice reads product tags (made-to-order → hold, PRD §7)
+scopes = "read_orders,write_orders,read_products"
+optional_scopes = [ ]
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = [ ]
+
+[webhooks]
+# The Worker subscribes to no Shopify webhooks; Admin API version is pinned in shopify-client.ts.
+api_version = "2026-10"

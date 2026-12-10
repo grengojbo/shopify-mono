@@ -1,7 +1,11 @@
-# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+# bbox-mono-pay: the checkout-extension app (mono-pay-button). Deployed by CI (deploy-app.yml)
+# on every push to app/**, so this file IS the Dashboard state. Its client id/secret are the
+# Worker secrets SHOPIFY_APP_CLIENT_ID / SHOPIFY_APP_SECRET, used only to verify session tokens.
+# The Admin API app is separate: admin-app/shopify.app.toml.
 
 client_id = "a8d68318a7c943133e3b2ad0e4b3593d"
 name = "bbox-mono-pay"
+# No app UI: the URL is never opened, so the placeholder is intentional.
 application_url = "https://example.com"
 embedded = true
 
@@ -10,6 +14,7 @@ api_version = "2026-07"
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+# Empty on purpose: session tokens need no scopes; Admin API goes through admin-app/.
 scopes = ""
 optional_scopes = [ ]
 use_legacy_install_flow = false

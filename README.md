@@ -142,6 +142,16 @@ wrangler secret put CAPTURE_TOKEN
 
 ---
 
+### Admin-ап «Bbox-Worker-Integration» як код
+
+Конфігурація Admin-апа (scopes, URL) живе в [admin-app/shopify.app.toml](admin-app/shopify.app.toml), окремо від `app/`, тому `deploy-app.yml` його не деплоїть. Зміни застосовувати вручну:
+
+```bash
+npx shopify app deploy --path admin-app --allow-updates
+```
+
+Scope, якого немає у файлі, після deploy зникне; новий scope вимагає повторного схвалення в магазині.
+
 ## 🤖 Налаштування Telegram-бота для сповіщень
 
 У нас є фоновий процес (запускається по `/cron`), який періодично перевіряє неоплачені замовлення та надсилає нагадування оператору в Telegram (оскільки сам бот не може написати клієнту першим).
